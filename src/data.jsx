@@ -425,10 +425,10 @@ export const STUDIO_TEMPLATES = [
 
 /* ---- Dashboard notifications carousel ---- */
 export const NOTIFICATIONS = [
-  { id: "n1", kind: "Bonus", tone: "gold", icon: "Gift", title: "Double commission on Holland America", body: "Earn 2× commission on every HAL Alaska sailing booked before 30 June. Top earner wins a familiarisation cruise.", cta: "View HAL packages", img: "alaska" },
-  { id: "n2", kind: "New course", tone: "teal", icon: "Sparkles", title: "New: Matching Cruise Lines to Customers", body: "Build an instinct for which of our lines fits which client — from family megaships to small-ship luxury.", cta: "Start learning", img: "shipAerial" },
-  { id: "n3", kind: "Offer", tone: "navy", icon: "Tag", title: "Variety Cruises — 50% off Classical Greece", body: "A limited-time partner offer your clients will love. Refresh your Greek isles talking points before you pitch.", cta: "See the offer", img: "greek" },
-  { id: "n4", kind: "Milestone", tone: "success", icon: "Trophy", title: "You're in the top 10% this month", body: "Your quiz average of 91% puts you ahead of 90% of consultants. One more certificate to reach Tier 3.", cta: "View profile", img: "shipPool" },
+  { id: "n1", kind: "New course", tone: "teal", icon: "Sparkles", title: "New: Mastering Shore Excursions now available", body: "Shore excursions are the most overlooked revenue stream for cruise agents. Learn to recommend the right experiences for every port and client.", cta: "Start the course", img: "excursion" },
+  { id: "n2", kind: "Commission update", tone: "gold", icon: "TrendingUp", title: "Royal Caribbean increased commission to 14%", body: "Royal Caribbean International has raised agent commissions to 14% for all new bookings this month. Update your pitch accordingly.", cta: "View packages", img: "caribbean" },
+  { id: "n3", kind: "Deadline", tone: "warn", icon: "CalendarClock", title: "Complete your Cruise Cabin certification by June 30", body: "Your Cabin Categories certification expires soon. Complete the course and quiz before the deadline to keep your Tier 2 status.", cta: "Resume course", img: "cabin" },
+  { id: "n4", kind: "Webinar", tone: "navy", icon: "Video", title: "MSC Cruises webinar — register now", body: "MSC's regional team is hosting a live product update and Q&A. New ships, new itineraries, new incentives — 45 minutes well spent.", cta: "View packages", img: "dubai" },
 ];
 
 /* ---- Certified Cruise Specialist learning path ---- */
@@ -439,7 +439,7 @@ export const LEARNING_PATH = {
 };
 
 /* ---- Cruise Packages — built on STIC's real represented lines ---- */
-export const TRIP_TYPES = ["Family", "Luxury", "Adventure", "River"];
+export const TRIP_TYPES = ["Family", "Luxury", "Adventure", "River", "Middle East"];
 export const CRUISE_PACKAGES = [
   {
     id: "hal-alaska", line: "Holland America Line", ship: "ms Koningsdam", destination: "Alaska & Glacier Bay",
@@ -553,6 +553,62 @@ export const CRUISE_PACKAGES = [
     ],
     ports: ["Fort Lauderdale", "Grand Turk", "San Juan", "St. Thomas", "Half Moon Cay"],
   },
+  {
+    id: "rccl-caribbean", line: "Royal Caribbean International", ship: "Wonder of the Seas", destination: "Caribbean Explorer",
+    region: "Caribbean", duration: "7 nights", nights: 7, type: "Family", preferred: true, img: "caribbean", hue: 190,
+    priceFrom: 899, priceTo: 3200, commission: 14, rating: 4.8,
+    cabins: ["Interior", "Ocean-view", "Balcony", "Junior Suite", "Grand Suite"],
+    blurb: "Round-trip Miami through the Western Caribbean — the world's largest ship with something for absolutely everyone.",
+    ideal: "First-time cruisers, families, and groups wanting maximum variety at an accessible entry price.",
+    points: [
+      "World's largest ship: FlowRider surfing, ice skating, Central Park — unmatched first-impression wow.",
+      "14% commission now live — one of the best returns on a mainstream family booking.",
+      "Perfect 'gateway' cruise for first-timers: the sheer scale of activities silences the 'nothing to do' objection.",
+    ],
+    ports: ["Miami", "Cozumel", "Falmouth", "Labadee", "Nassau"],
+  },
+  {
+    id: "celebrity-med", line: "Celebrity Cruises", ship: "Celebrity Ascent", destination: "Mediterranean Luxury",
+    region: "Mediterranean", duration: "10 nights", nights: 10, type: "Luxury", preferred: true, img: "venice", hue: 196,
+    priceFrom: 2400, priceTo: 6500, commission: 14, rating: 4.9,
+    cabins: ["Interior", "Ocean-view", "Veranda", "Aqua Class", "Suite Class"],
+    blurb: "Barcelona to Rome through the iconic French and Italian Riviera — upscale, design-forward, genuinely premium.",
+    ideal: "Discerning couples and 40+ travellers who want a step up from mainstream without going full luxury expedition.",
+    points: [
+      "The Edge-class 'infinite veranda' is a standout differentiator — every cabin feels like a suite.",
+      "14% commission with a high average spend: Aqua Class and Suite Class upsells add significantly to total value.",
+      "Award-winning restaurant Le Voyage by Daniel Boulud — a true culinary hook for food-focused clients.",
+    ],
+    ports: ["Barcelona", "Marseille", "Cannes", "Florence/Pisa", "Rome", "Naples", "Kotor", "Dubrovnik"],
+  },
+  {
+    id: "msc-dubai", line: "MSC Cruises", ship: "MSC Virtuosa", destination: "Dubai & Emirates",
+    region: "Middle East", duration: "7 nights", nights: 7, type: "Adventure", preferred: false, img: "dubai", hue: 204,
+    priceFrom: 750, priceTo: 2400, commission: 10, rating: 4.5,
+    cabins: ["Interior", "Ocean-view", "Balcony", "Suite"],
+    blurb: "Dubai to Abu Dhabi via Oman — the most affordable gateway to the Gulf for your Indian market clients.",
+    ideal: "Indian market clients wanting a first cruise with a culturally familiar region and low entry price.",
+    points: [
+      "At $750/person it's the most accessible cruise price point on the board — strong for price-first clients.",
+      "Dubai and Oman are dream destinations for Indian travellers — the destination sells itself.",
+      "MSC's MSC for Me app and Aurea spa package are easy upsells on this itinerary.",
+    ],
+    ports: ["Dubai", "Abu Dhabi", "Muscat", "Khasab", "Sir Bani Yas"],
+  },
+  {
+    id: "ncl-alaska", line: "Norwegian Cruise Line", ship: "Norwegian Encore", destination: "Alaska Adventure",
+    region: "Alaska", duration: "7 nights", nights: 7, type: "Adventure", preferred: false, img: "alaska", hue: 202,
+    priceFrom: 1200, priceTo: 3800, commission: 11, rating: 4.6,
+    cabins: ["Inside", "Ocean-view", "Balcony", "Mini Suite", "Haven Suite"],
+    blurb: "Seattle round-trip through the Inside Passage — Norwegian's 'Freestyle' format gives clients maximum flexibility.",
+    ideal: "Active couples and small groups who dislike the structured feel of traditional cruising.",
+    points: [
+      "Freestyle dining (no set times, no formal nights) is the strongest objection-handler for 'cruises are too regimented'.",
+      "11% commission — a solid return on a popular Alaska itinerary with broad seasonal demand.",
+      "The Haven (ship-within-a-ship luxury) is a powerful upsell: private sundeck, butler, exclusive restaurant.",
+    ],
+    ports: ["Seattle", "Ketchikan", "Juneau", "Skagway", "Icy Strait Point", "Victoria"],
+  },
 ];
 
 /* ---- Cabin tier reference (used in packages + library) ---- */
@@ -583,92 +639,113 @@ export const RESOURCES = [
 /* ---- Scenario Practice personas ---- */
 export const SCENARIOS = [
   {
-    id: "solo-bali", name: "Maya Rao", title: "Solo & Spontaneous", age: 26, group: "Solo traveller",
-    budget: "₹85,000 (budget-conscious)", difficulty: "Starter", type: "Adventure", img: "bali", hue: 168,
-    interests: ["Backpacking", "Beaches", "Nightlife", "Meeting people"],
-    request: "\"I've got two weeks and a tight budget. I want a Bali adventure — beaches, a bit of culture, and ideally meet other travellers. I've never cruised but I'm open if it's not stuffy.\"",
+    id: "solo-bali", name: "Priya", title: "Solo & Spontaneous", age: 26, group: "Solo traveller",
+    budget: "$1,500", difficulty: "Starter", type: "Adventure", img: "bali", hue: 168,
+    interests: ["Adventure", "Beaches", "Nightlife", "Meeting people"],
+    request: "\"I've got two weeks and $1,500. I want a Bali or Southeast Asia adventure — beaches, water sports, maybe some culture. I want to meet other travellers. I'm open to anything that's not boring or stuffy.\"",
     steps: [
-      { id: "route", label: "Destination & route", icon: "MapPin", options: [
-        { id: "a", label: "Variety Cruises — Indonesian island-hop", note: "Small-ship, social, swim stops", good: true },
-        { id: "b", label: "Land + short Celestyal add-on", note: "Flexible, budget-friendly" },
-        { id: "c", label: "Ponant luxury expedition", note: "Far over budget", bad: true },
+      { id: "destination", label: "Destination", icon: "MapPin", options: [
+        { id: "a", label: "Bali, Indonesia", note: "Best beaches, surf, nightlife — her top pick", good: true },
+        { id: "b", label: "Thailand (Bangkok + islands)", note: "Great alternative, slightly cheaper" },
+        { id: "c", label: "Vietnam (Hanoi + Ha Long Bay)", note: "Cultural, less beach-focused" },
       ]},
-      { id: "cabin", label: "Cabin / tier", icon: "BedDouble", options: [
-        { id: "a", label: "Lower-deck cabin", note: "Keeps fare low — she's barely in the room", good: true },
-        { id: "b", label: "Balcony suite", note: "Eats the whole budget", bad: true },
+      { id: "accommodation", label: "Accommodation tier", icon: "BedDouble", options: [
+        { id: "a", label: "Mid-range boutique guesthouse", note: "Great value, social atmosphere", good: true },
+        { id: "b", label: "Budget hostel", note: "Meets people but sacrifices comfort" },
+        { id: "c", label: "Luxury resort", note: "Blows the entire budget instantly", bad: true },
       ]},
-      { id: "addon", label: "Add-ons", icon: "Plus", options: [
-        { id: "a", label: "Group excursions + travel insurance", note: "Social + protects a tight budget", good: true },
-        { id: "b", label: "Private transfers & spa package", note: "Nice, but not for this budget" },
+      { id: "activities", label: "Activities", icon: "Waves", options: [
+        { id: "a", label: "Surfing + diving lessons", note: "Adventure + meets people", good: true },
+        { id: "b", label: "Cultural temple tours", note: "Interesting but not her vibe" },
+        { id: "c", label: "Party + nightlife package", note: "Fun but nothing to show for the trip" },
+      ]},
+      { id: "addons", label: "Add-ons", icon: "Plus", options: [
+        { id: "a", label: "Travel insurance + airport transfers", note: "Essential for adventure activities + peace of mind", good: true },
+        { id: "b", label: "Private guided tours", note: "Over budget and too structured for her" },
       ]},
     ],
     feedback: {
-      base: 82,
+      base: 84,
       verdict: "Strong, budget-aware plan",
       tips: [
-        "You matched the small-ship social vibe to her 'meet people' cue — exactly right for a solo traveller.",
-        "Keeping her on a lower-deck cabin protects the budget without hurting the experience she actually wants.",
-        "Next level: add one free-time port day so a spontaneous traveller doesn't feel over-scheduled.",
+        "Great pick pairing Bali with mid-range boutique stays — maximises experience within budget while keeping social energy high.",
+        "Surfing and diving lessons are perfect: they're social, adventurous, and give her a story to tell.",
+        "Travel insurance is non-negotiable for adventure activities — always include it in the recommendation, never make it optional.",
+        "Next level: suggest a 3-day Gili Islands side trip — it costs almost nothing and turns a good trip into an unforgettable one.",
       ],
     },
   },
   {
-    id: "family-cruise", name: "The Menon Family", title: "First-Time Family", age: 38, group: "2 adults + kids (8 & 12)",
-    budget: "₹4,20,000 total", difficulty: "Core", type: "Family", img: "family", hue: 188,
+    id: "family-cruise", name: "The Mehta Family", title: "First-Time Family", age: "38 (parents)", group: "2 adults + kids (8 & 12)",
+    budget: "$5,000 total", difficulty: "Core", type: "Family", img: "family", hue: 188,
     interests: ["Kids' activities", "Easy logistics", "Pool & beach", "Value"],
-    request: "\"We're nervous first-timers with two kids. We want something easy — no complicated planning — where the kids are entertained and we can actually relax. Not too long for a first try.\"",
+    request: "\"We're nervous first-timers with two kids aged 8 and 12. We want something easy — no complicated planning — where the kids are entertained and we can actually relax. Not too long for a first cruise.\"",
     steps: [
-      { id: "route", label: "Destination & route", icon: "MapPin", options: [
-        { id: "a", label: "Disney — 4-night Bahamas & Castaway Cay", note: "Short, kids' clubs, private island", good: true },
-        { id: "b", label: "Celestyal 7-night all-inclusive isles", note: "Family-friendly, simple budget" },
-        { id: "c", label: "Windstar Mediterranean yacht", note: "Adults-focused, no kids' clubs", bad: true },
+      { id: "cruise-line", label: "Cruise line", icon: "Ship", options: [
+        { id: "a", label: "Royal Caribbean — short Caribbean sailing", note: "Adventure Ocean kids' clubs, waterslides, great for 8–12", good: true },
+        { id: "b", label: "Disney Cruise Line — Bahamas", note: "Kids love it, but pricier — stretches the $5k budget" },
+        { id: "c", label: "MSC Cruises — Mediterranean", note: "Family-friendly but longer itinerary for nervous first-timers", bad: true },
       ]},
-      { id: "cabin", label: "Cabin / tier", icon: "BedDouble", options: [
-        { id: "a", label: "Connecting ocean-view cabins", note: "Space for four, natural light, value", good: true },
-        { id: "b", label: "Single interior cabin for four", note: "Too tight for a relaxing first trip", bad: true },
+      { id: "cabin", label: "Cabin type", icon: "BedDouble", options: [
+        { id: "a", label: "Ocean view cabin for 4", note: "Natural light, right size, keeps budget in check", good: true },
+        { id: "b", label: "Interior cabin", note: "Saves money but feels cramped for 4 people", bad: true },
+        { id: "c", label: "Balcony cabin", note: "Nice but pushes the budget for a first cruise" },
       ]},
-      { id: "addon", label: "Add-ons", icon: "Plus", options: [
-        { id: "a", label: "Kids' club + dining package + insurance", note: "Parents get a break, budget is locked", good: true },
-        { id: "b", label: "Adults-only excursions", note: "Misses the kids entirely" },
+      { id: "excursions", label: "Excursion style", icon: "Compass", options: [
+        { id: "a", label: "Beach day at private island", note: "Safe, easy, kids go wild — perfect intro", good: true },
+        { id: "b", label: "Adventure excursion (zip-lining)", note: "Fun for the 12-year-old, maybe intense for the 8-year-old" },
+        { id: "c", label: "Cultural walking tour", note: "Educational but not what a first-family-cruise is about" },
+      ]},
+      { id: "addons", label: "Add-ons", icon: "Plus", options: [
+        { id: "a", label: "Kids club package + travel insurance", note: "Parents get proper downtime; trip is protected", good: true },
+        { id: "b", label: "Beverage package + photo package", note: "Nice extras but doesn't solve the core family need" },
       ]},
     ],
     feedback: {
       base: 88,
       verdict: "Excellent first-family match",
       tips: [
-        "A short Disney sailing is the textbook first-family pick — low commitment, high wow, kids handled.",
-        "Connecting ocean-view cabins nail the 'relax + space' brief without overspending on suites.",
-        "Tip: pre-frame Castaway Cay with a photo on the call — it's the detail that closes nervous parents.",
+        "Royal Caribbean with a short Caribbean itinerary is the classic first-family-cruise recommendation — low commitment, high satisfaction.",
+        "The kids club package is essential for ages 8 and 12: parents get real downtime, which is often the whole point of the booking.",
+        "Pre-frame the private island beach day with a photo on the call — it's the detail that closes nervous parents every time.",
+        "Always lock in travel insurance at the time of recommendation, not as an afterthought — it protects a $5,000 family investment.",
       ],
     },
   },
   {
-    id: "luxury-anniversary", name: "Mr & Mrs Iyer", title: "Luxury Anniversary", age: 64, group: "Retired couple",
+    id: "luxury-anniversary", name: "Mr. & Mrs. Kapoor", title: "Luxury Anniversary", age: 62, group: "Retired couple",
     budget: "No ceiling — milestone trip", difficulty: "Advanced", type: "Luxury", img: "luxury", hue: 205,
-    interests: ["Fine dining", "Privacy", "Bucket-list", "Enrichment"],
-    request: "\"It's our 40th. We want something extraordinary — no expense spared, somewhere we'll never forget. We've done the usual luxury holidays; we want a story to tell.\"",
+    interests: ["Fine dining", "Privacy", "Bucket-list", "Relaxation"],
+    request: "\"It's our 40th anniversary. We want something truly extraordinary — no expense spared. We've done five-star hotels and business class. We want a story to tell for the rest of our lives.\"",
     steps: [
-      { id: "route", label: "Destination & route", icon: "MapPin", options: [
-        { id: "a", label: "Ponant — Antarctica expedition", note: "Bucket-list, unforgettable, exclusive", good: true },
-        { id: "b", label: "Windstar Mediterranean yacht", note: "Refined, but they've done Europe" },
-        { id: "c", label: "Disney Bahamas", note: "Completely wrong fit", bad: true },
+      { id: "cruise-line", label: "Cruise line", icon: "Ship", options: [
+        { id: "a", label: "Silversea — ultra-luxury small ship", note: "All-inclusive luxury, intimate, bucket-list destinations", good: true },
+        { id: "b", label: "Celebrity Cruises — premium sailing", note: "Excellent but a step below ultra-luxury" },
+        { id: "c", label: "Regent Seven Seas — all-inclusive luxury", note: "Great option, strong dining — slightly larger ship" },
       ]},
-      { id: "cabin", label: "Cabin / tier", icon: "BedDouble", options: [
-        { id: "a", label: "Owner's Suite", note: "The milestone deserves the top tier", good: true },
-        { id: "b", label: "Prestige Stateroom", note: "Lovely, but undersells a no-ceiling brief" },
+      { id: "suite", label: "Suite level", icon: "Crown", options: [
+        { id: "a", label: "Owner's Suite", note: "Top of the ship — the milestone deserves it", good: true },
+        { id: "b", label: "Penthouse Suite", note: "Exceptional, but undersells a no-ceiling brief" },
+        { id: "c", label: "Junior Suite", note: "Completely wrong for this brief", bad: true },
       ]},
-      { id: "addon", label: "Add-ons", icon: "Plus", options: [
-        { id: "a", label: "Private excursions + anniversary celebration + insurance", note: "Personal, protected, memorable", good: true },
-        { id: "b", label: "Standard group landings only", note: "Misses the 'extraordinary' ask" },
+      { id: "dining", label: "Dining experience", icon: "UtensilsCrossed", options: [
+        { id: "a", label: "Chef's table + specialty restaurants", note: "Curated, personal, the highlight of the trip", good: true },
+        { id: "b", label: "Specialty restaurants only", note: "Excellent but misses the chef's table magic" },
+        { id: "c", label: "Main dining room only", note: "Completely undersells a luxury anniversary", bad: true },
+      ]},
+      { id: "addons", label: "Add-ons", icon: "Plus", options: [
+        { id: "a", label: "Spa package + private excursions + butler service", note: "Personalised, memorable, exactly what they asked for", good: true },
+        { id: "b", label: "Standard group excursions", note: "Misses the 'extraordinary' brief entirely" },
       ]},
     ],
     feedback: {
       base: 90,
       verdict: "Bucket-list worthy",
       tips: [
-        "Antarctica on Ponant answers 'a story to tell' better than any beach — you read the brief perfectly.",
-        "Going straight to the Owner's Suite respects a no-ceiling budget; never under-sell a milestone.",
-        "Add a private celebration touch and frame the naturalist team as the access money can't usually buy.",
+        "Silversea with butler service and private excursions is exactly what ultra-premium anniversary clients want — you read the brief perfectly.",
+        "The chef's table adds a memorable highlight that anchors the whole trip — it becomes the story they tell for years.",
+        "Going straight to the Owner's Suite respects a no-ceiling budget; never under-sell a milestone, it's a trust-breaker.",
+        "Frame the naturalist expedition team and private landings as access money can't usually buy — sell the exclusivity, not the itinerary.",
       ],
     },
   },

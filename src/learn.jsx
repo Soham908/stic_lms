@@ -59,7 +59,7 @@ function NotificationsCarousel({ nav }) {
   }, [paused, items.length]);
   const n = items[i];
   const toneText = { gold: "!text-[#9a6a1f]", teal: "!text-[#1d7878]", navy: "!text-navy", success: "!text-[#2c7d57]" }[n.tone];
-  const dest = { n1: () => nav.go("packages"), n2: () => nav.openCourse("cruise-lines"), n3: () => nav.go("packages"), n4: () => nav.go("profile") }[n.id];
+  const dest = { n1: () => nav.openCourse("shore-excursions"), n2: () => nav.go("packages"), n3: () => nav.openCourse("cabin-categories"), n4: () => nav.go("packages") }[n.id];
 
   return (
     <Card className="overflow-hidden h-full flex flex-col" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>

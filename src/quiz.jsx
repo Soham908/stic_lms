@@ -127,7 +127,7 @@ function QuizQuestion({ q, index, total, selected, onChoose, onNext, isLast }) {
               <button
                 key={i}
                 onClick={() => onChoose(i)}
-                className={`w-full flex items-center gap-4 text-left rounded-2xl border-2 px-5 py-4 transition-all duration-200 ${active ? "border-teal bg-teal/[0.07] shadow-soft -translate-y-0.5" : "border-line bg-white hover:border-navy/25 hover:bg-mist"}`}
+                className={`w-full flex items-center gap-4 text-left rounded-2xl border-2 px-5 py-4 transition-all duration-200 ${active ? "border-teal bg-teal/[0.07] shadow-lift -translate-y-1 scale-[1.015]" : "border-line bg-white hover:border-navy/25 hover:bg-mist hover:-translate-y-0.5"}`}
               >
                 <div className={`w-9 h-9 rounded-xl grid place-items-center shrink-0 font-bold text-[14px] transition-all ${active ? "bg-teal text-white scale-105" : "bg-ink/6 text-muted"}`}>
                   {active ? <Icon name="Check" size={18} stroke={3} /> : letters[i]}
