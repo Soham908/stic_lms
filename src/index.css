@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: #F7F8FA;
+  color: #1A2530;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.cert-name { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .01em; }
+
+/* custom scrollbar */
+#scroll-root::-webkit-scrollbar, aside nav::-webkit-scrollbar { width: 10px; }
+#scroll-root::-webkit-scrollbar-thumb { background: #d5dbe2; border-radius: 8px; border: 3px solid #F7F8FA; }
+#scroll-root::-webkit-scrollbar-thumb:hover { background: #c2cad4; }
+aside nav::-webkit-scrollbar-thumb { background: #e2e6ec; border-radius: 8px; border: 3px solid #fff; }
+
+/* density */
+.density-compact .page-pad { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+
+/* entrance animations — transform-only so content is NEVER stuck invisible
+   if the animation clock is paused (headless capture / background load). */
+@keyframes rise { from { transform: translateY(16px); } to { transform: translateY(0); } }
+.anim-rise { animation: rise .55s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes routeFade { from { transform: translateY(9px); } to { transform: translateY(0); } }
+.route-fade { animation: routeFade .4s cubic-bezier(.22,1,.36,1) both; }
+
+/* resting state always fully visible — reveals only move, never hide. */
+.anim-rise, .route-fade { opacity: 1; }
+
+@keyframes slideInRight { from { transform: translateX(26px); } to { transform: translateX(0); } }
+@keyframes slideInLeft  { from { transform: translateX(-26px); } to { transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .route-fade { animation: none !important; }
+}
+.motion-off .anim-rise, .motion-off .route-fade { animation: none !important; }
+
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+input, textarea, select, button { font-family: inherit; }
+::selection { background: rgba(46,166,166,.22); }
