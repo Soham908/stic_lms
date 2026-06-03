@@ -11,7 +11,7 @@ import { CruisePackages, PackageDetail } from './packages';
 import { ScenarioPractice, ScenarioPlay, ScenarioResult } from './scenario';
 import { ResourceLibrary } from './library';
 import { Profile } from './profile';
-import { ManageCourses, AddCourse, AgentsScreen, AnalyticsScreen } from './admin';
+import { ManageCourses, AddCourse, EditCourse, AgentsScreen, AnalyticsScreen } from './admin';
 import { CreativeStudio } from './studio';
 import { TweaksHost } from './tweaks';
 import { Icon, Avatar, TweakCtx } from './ui';
@@ -33,16 +33,17 @@ const NAV_ADMIN = [
 ];
 
 const TAB_PATH = {
-  dashboard: "/",
-  courses:   "/courses",
-  packages:  "/packages",
-  scenario:  "/scenario",
-  library:   "/library",
-  profile:   "/profile",
-  manage:    "/manage",
-  agents:    "/agents",
-  studio:    "/studio",
-  analytics: "/analytics",
+  dashboard:  "/",
+  courses:    "/courses",
+  packages:   "/packages",
+  scenario:   "/scenario",
+  library:    "/library",
+  profile:    "/profile",
+  manage:     "/manage",
+  "manage-add": "/manage/add",
+  agents:     "/agents",
+  studio:     "/studio",
+  analytics:  "/analytics",
 };
 
 function getActiveTab(pathname) {
@@ -134,6 +135,11 @@ function ScenarioPlayRoute({ nav }) {
   const scenario = SCENARIOS.find((s) => s.id === scenarioId);
   return <ScenarioPlay scenario={scenario} nav={nav} />;
 }
+function EditCourseRoute({ nav }) {
+  const { courseId } = useParams();
+  const course = COURSES.find((c) => c.id === courseId);
+  return <EditCourse course={course} nav={nav} />;
+}
 function ScenarioResultRoute({ nav, scenarioChoices }) {
   const { scenarioId } = useParams();
   const scenario = SCENARIOS.find((s) => s.id === scenarioId);
@@ -174,6 +180,7 @@ function App() {
       navigate(`/scenario/${id}/result`); scrollTop();
     },
     backToScenarios: () => { navigate("/scenario"); scrollTop(); },
+    editCourse: (courseId) => { navigate(`/manage/edit/${courseId}`); scrollTop(); },
     markComplete: (courseId, moduleId) => {
       setCourseState((s) => {
         const cur = s[courseId] || { done: [] };
@@ -207,6 +214,7 @@ function App() {
               <Route path="/profile"                            element={<Profile nav={nav} courseState={courseState} />} />
               <Route path="/manage"                             element={<ManageCourses nav={nav} courseState={courseState} />} />
               <Route path="/manage/add"                         element={<AddCourse nav={nav} />} />
+              <Route path="/manage/edit/:courseId"             element={<EditCourseRoute nav={nav} />} />
               <Route path="/agents"                             element={<AgentsScreen />} />
               <Route path="/studio"                             element={<CreativeStudio />} />
               <Route path="/analytics"                          element={<AnalyticsScreen />} />
