@@ -24,10 +24,10 @@ function Profile({ nav, courseState }) {
         <div className="relative h-32">
           <PhotoCover imgKey="shipOcean" hue={200} className="absolute inset-0" overlay="even" />
         </div>
-        <div className="px-7 pb-7">
+        <div className="px-7 py-7">
           <div className="flex flex-col sm:flex-row sm:items-end gap-5">
-            <div className="-mt-12 rounded-3xl ring-4 ring-white shadow-lift self-start">
-              <Avatar initials={AGENT.initials} size={96} className="!rounded-3xl text-[34px]" />
+            <div className=" rounded-3xl ring-4 ring-white shadow-lift self-start">
+              <Avatar initials={AGENT.initials} size={64} className="!rounded-3xl text-[34px]" />
             </div>
             <div className="flex-1 sm:pb-1 min-w-0">
               <h1 className="text-[26px] font-bold text-ink tracking-tight leading-none">{AGENT.name}</h1>
