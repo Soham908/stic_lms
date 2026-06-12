@@ -45,7 +45,7 @@ function ResourceLibrary({ nav }) {
   const counts = RESOURCE_CATEGORIES.reduce((m, c) => { m[c] = c === "All" ? RESOURCES.length : RESOURCES.filter((r) => r.category === c).length; return m; }, {});
 
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="BookMarked" size={15} /> Reference</React.Fragment>}
         title="Resource Library"

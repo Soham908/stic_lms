@@ -18,7 +18,7 @@ const DIFF_TONE = { Starter: "teal", Core: "navy", Advanced: "gold" };
 /* ---------- LANDING ---------- */
 function ScenarioPractice({ nav }) {
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="Compass" size={15} /> Apply your judgement</React.Fragment>}
         title="Scenario Practice"

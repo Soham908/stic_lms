@@ -9,7 +9,7 @@ import { AGENT, COURSES, ADMIN_AGENTS, ADMIN_STATS, ENROLLMENT_TREND, COURSE_COM
 /* ---------- MANAGE COURSES ---------- */
 function ManageCourses({ nav, courseState }) {
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="LibraryBig" size={15} /> Admin console</React.Fragment>}
         title="Manage Courses"
@@ -54,7 +54,7 @@ function AgentsScreen() {
   const rows = ADMIN_AGENTS.filter((a) => a.name.toLowerCase().includes(q.toLowerCase()) || a.email.toLowerCase().includes(q.toLowerCase()));
   const statusTone = { "On track": "teal", "Completed": "success", "Behind": "warn" };
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="Users" size={15} /> Admin console</React.Fragment>}
         title="Agents"
@@ -99,7 +99,7 @@ function AgentsScreen() {
 /* ---------- ANALYTICS ---------- */
 function AnalyticsScreen() {
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="ChartColumn" size={15} /> Admin console</React.Fragment>}
         title="Analytics"

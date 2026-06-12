@@ -82,7 +82,7 @@ function CruisePackages({ nav }) {
   const all = CRUISE_PACKAGES.filter(match);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="Ship" size={15} /> Inventory</React.Fragment>}
         title="Cruise Packages"

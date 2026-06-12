@@ -156,7 +156,7 @@ function Dashboard({ nav, courseState }) {
 
 
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       {/* Greeting */}
       <div className="flex items-end justify-between gap-6 mb-7 anim-rise">
         <div>

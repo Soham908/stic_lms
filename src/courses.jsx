@@ -24,7 +24,7 @@ function MyCourses({ nav, courseState }) {
   const enrolled = COURSES.filter((c) => courseProgress(c, courseState) > 0).length;
 
   return (
-    <div className="max-w-[1200px] mx-auto px-8 py-9 page-pad">
+    <div className="mx-auto px-20 py-9 page-pad">
       <PageHead
         eyebrow={<React.Fragment><Icon name="GraduationCap" size={15} /> Catalog</React.Fragment>}
         title="My Courses"

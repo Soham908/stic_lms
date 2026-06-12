@@ -1,51 +1,21 @@
 /* ============================================================
    SeaScholar LMS — Content Viewer (video + reading/slides)
    ============================================================ */
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Icon, Button, Tag, Card, PhotoCover, MODULE_META } from './ui';
 import { QuizModule } from './quiz';
 
 /* ---------- Custom video player ---------- */
 function VideoPlayer({ module, hue, imgKey }) {
-  const ref = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  const [ready, setReady] = useState(false);
-  const start = () => {
-    const v = ref.current;
-    if (!v) return;
-    v.play().then(() => setPlaying(true)).catch(() => setPlaying(true));
-  };
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-navy shadow-lift group" style={{ aspectRatio: "16 / 9" }}>
-      <video
-        ref={ref}
-        className="absolute inset-0 w-full h-full object-cover bg-navy"
-        src={module.videoUrl}
-        controls={playing}
-        playsInline
-        preload="metadata"
-        onCanPlay={() => setReady(true)}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+    <div className="relative rounded-2xl overflow-hidden bg-navy shadow-lift" style={{ aspectRatio: "16 / 9" }}>
+      <iframe
+        className="absolute inset-0 w-full h-full"
+        src="https://www.youtube.com/embed/Fn44muFJCsU"
+        title={module.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
       />
-      {!playing && (
-        <button onClick={start} className="absolute inset-0 w-full h-full text-left">
-          <PhotoCover imgKey={imgKey || module.img || "shipOcean"} hue={hue} className="absolute inset-0" icon="Clapperboard" overlay="bottom" />
-          {/* play */}
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="w-20 h-20 rounded-full bg-white/95 backdrop-blur grid place-items-center shadow-lift transition-transform duration-300 group-hover:scale-110">
-              <Icon name="Play" size={30} className="text-navy translate-x-0.5 fill-navy" stroke={1} />
-            </div>
-          </div>
-          <div className="absolute top-5 left-6 right-6 flex items-center gap-2 text-white/90">
-            <Tag tone="teal" icon="Video" className="!bg-white/15 !text-white backdrop-blur">Lesson video</Tag>
-            <span className="text-[13px] font-medium ml-auto flex items-center gap-1.5"><Icon name="Clock" size={14} />{module.duration}</span>
-          </div>
-          <div className="absolute bottom-6 left-6 right-6">
-            <h3 className="text-white text-[19px] font-bold leading-tight" style={{ textShadow: "0 1px 14px rgba(0,0,0,.4)" }}>{module.title}</h3>
-          </div>
-        </button>
-      )}
     </div>
   );
 }
